@@ -1,0 +1,37 @@
+{
+ "app": "estc_hospital_management",
+ "charts": [],
+ "content": "[{\"id\":\"ifsZdvdqQq\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Queue Call\",\"col\":12}}]",
+ "creation": "2025-08-18 09:49:46.597185",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Queue Call",
+   "label": "Queue Call"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "call",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Queue Call",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2025-08-18 09:50:19.992461",
+ "modified_by": "Administrator",
+ "module": "Estc Hospital Management",
+ "name": "Queue Call",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 25.0,
+ "shortcuts": [],
+ "title": "Queue Call",
+ "type": "Workspace"
+}

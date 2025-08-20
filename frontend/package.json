@@ -1,0 +1,29 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=/assets/estc_hospital_management/frontend/ && yarn copy-html-entry",
+    "preview": "vite preview",
+    "copy-html-entry": "cp ../estc_hospital_management/public/frontend/index.html ../estc_hospital_management/www/frontend.html"
+  },
+  "dependencies": {
+    "@primeuix/themes": "^1.2.3",
+    "dayjs": "^1.11.13",
+    "frappe-js-sdk": "^1.10.0",
+    "primeflex": "^4.0.0",
+    "primevue": "^4.3.7",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "swiper": "^11.2.10",
+    "vue": "^3.5.18",
+    "vue-i18n": "^11.1.11",
+    "vue-router": "^4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.1.2"
+  }
+}

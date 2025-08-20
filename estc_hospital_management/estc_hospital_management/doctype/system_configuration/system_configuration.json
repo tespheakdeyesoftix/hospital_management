@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "allow_copy": 1,
+ "allow_rename": 1,
+ "creation": "2025-08-14 15:52:34.656149",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "websocket_print_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "websocket_print_url",
+   "fieldtype": "Data",
+   "label": "Websocket Print URL",
+   "length": 250
+  }
+ ],
+ "grid_page_length": 50,
+ "hide_toolbar": 1,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-08-14 16:01:10.376738",
+ "modified_by": "Administrator",
+ "module": "Estc Hospital Management",
+ "name": "System Configuration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  },
+  {
+   "read": 1,
+   "role": "Guest"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

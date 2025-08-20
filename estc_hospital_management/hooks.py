@@ -11,21 +11,21 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "estc_hospital_management",
-# 		"logo": "/assets/estc_hospital_management/logo.png",
-# 		"title": "Estc Hospital Management",
-# 		"route": "/estc_hospital_management",
-# 		"has_permission": "estc_hospital_management.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "estc_hospital_management",
+		# "logo": "/assets/estc_hospital_management/logo.png",
+		"title": "Hospital Management",
+		"route": "/app/home",
+		# "has_permission": "estc_hospital_management.api.permission.has_app_permission"
+	}
+]
 
 # Includes in <head>
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/estc_hospital_management/css/estc_hospital_management.css"
+app_include_css = "/assets/estc_hospital_management/css/estc_hospital_management.css"
 # app_include_js = "/assets/estc_hospital_management/js/estc_hospital_management.js"
 
 # include js, css files in header of web template
@@ -237,3 +237,7 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+website_route_rules = [
+    {"from_route": "/frontend/<path:app_path>", "to_route": "frontend"},
+]
