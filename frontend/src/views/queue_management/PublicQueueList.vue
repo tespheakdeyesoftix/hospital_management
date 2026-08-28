@@ -1,34 +1,34 @@
 <template>
-  <div class="queue-display-container" @click="paySound"> 
+  <div class="queue-display-container" @click="paySound">
 <!-- {{ display }} -->
     <header class="header">
       <div class="logo-section">
 
         <div>
-          <img 
-            :src="setting?.logo" 
-            :width="(display?.custom_width_logo > 0) ? display.custom_width_logo + 'px' : '150px'" 
-            :height="(display?.custom_height_logo > 0) ? display.custom_height_logo + 'px' : '150px'" 
+          <img
+            :src="setting?.logo"
+            :width="(display?.custom_width_logo > 0) ? display.custom_width_logo + 'px' : '150px'"
+            :height="(display?.custom_height_logo > 0) ? display.custom_height_logo + 'px' : '150px'"
           >
         </div>
 
 
         <div style="line-height: 15px;">
-          <h2 
+          <h2
             :style="{
-              fontFamily: 'Khmer OS Moul Light', 
-              fontWeight: 100, 
-              fontSize: (display?.custom_name_hospital_font_size && display.custom_name_hospital_font_size > 0) 
-                        ? display.custom_name_hospital_font_size + 'px' 
+              fontFamily: 'Moul',
+              fontWeight: 100,
+              fontSize: (display?.custom_name_hospital_font_size && display.custom_name_hospital_font_size > 0)
+                        ? display.custom_name_hospital_font_size + 'px'
                         : '25px'
             }"
           >
             {{ setting?.hospital_name_kh }}
           </h2>
-          <h2 
+          <h2
             :style="{
-              fontSize: (display?.custom_name_hospital_font_size && display.custom_name_hospital_font_size > 0) 
-                        ? display.custom_name_hospital_font_size + 'px' 
+              fontSize: (display?.custom_name_hospital_font_size && display.custom_name_hospital_font_size > 0)
+                        ? display.custom_name_hospital_font_size + 'px'
                         : '25px'
             }"
           >
@@ -43,59 +43,59 @@
       <div class="clock-section">
         <ComDataAndTime/>
       </div>
-    </header> 
-  <main 
-  class="main-content p-grid p-nogutter"
-  :style="{
-    height: 'calc(100vh - 210px)',
-    display: 'grid',
-    gridTemplateColumns: display?.show_slideshow ? '40% 60%' : '50% 50%',
-    gap: '2rem',
-    padding: '15px',
-    marginRight: '30px'  
-  }"
->
-  <template v-if="display?.show_slideshow">
-    <!-- Queue left + slideshow right -->
-    <div class="queue-col-scroll">
-      <ComQueueNumberList
-        :data="queueData"
-        :font-size="display?.ticket_font_size"
-        :header-font-size="display?.custom_header_font_size"
-        :time-font-size="display?.time_font_size"
-        :total-ticket-show="display?.total_ticket_row_show"
-        :show-slideshow="display?.show_slideshow"
-      />
-    </div>
-    <div class="queue-col-scroll">
-      <ComSlideShow />
-    </div>
-  </template>
+    </header>
+	<main
+	class="main-content p-grid p-nogutter"
+	:style="{
+		height: 'calc(100vh - 210px)',
+		display: 'grid',
+		gridTemplateColumns: display?.show_slideshow ? '40% 60%' : '50% 50%',
+		gap: '2rem',
+		padding: '15px',
+		marginRight: '30px'
+	}"
+	>
+	<template v-if="display?.show_slideshow">
+		<!-- Queue left + slideshow right -->
+		<div class="queue-col-scroll">
+		<ComQueueNumberList
+			:data="queueData"
+			:font-size="display?.ticket_font_size"
+			:header-font-size="display?.custom_header_font_size"
+			:time-font-size="display?.time_font_size"
+			:total-ticket-show="display?.total_ticket_row_show"
+			:show-slideshow="display?.show_slideshow"
+		/>
+		</div>
+		<div class="queue-col-scroll">
+		<ComSlideShow />
+		</div>
+	</template>
 
-  <template v-else>
-    <!-- Split queue: col1 5 rows, col2 remaining with scroll -->
-    <div class="queue-col-scroll">
-      <ComQueueNumberList
-        :data="queueData.slice(0, 5)"
-        :font-size="display?.ticket_font_size"
-        :header-font-size="display?.custom_header_font_size"
-        :time-font-size="display?.time_font_size"
-        :total-ticket-show="display?.total_ticket_row_show"
-        :show-slideshow="display?.show_slideshow"
-      />
-    </div>
-    <div class="queue-col-scroll">
-      <ComQueueNumberList
-        :data="queueData.slice(5)"
-        :font-size="display?.ticket_font_size"
-        :header-font-size="display?.custom_header_font_size"
-        :time-font-size="display?.time_font_size"
-        :total-ticket-show="display?.total_ticket_row_show"
-        :show-slideshow="display?.show_slideshow"
-      />
-    </div>
-  </template>
-</main>
+	<template v-else>
+		<!-- Split queue: col1 5 rows, col2 remaining with scroll -->
+		<div class="queue-col-scroll">
+		<ComQueueNumberList
+			:data="queueData.slice(0, 5)"
+			:font-size="display?.ticket_font_size"
+			:header-font-size="display?.custom_header_font_size"
+			:time-font-size="display?.time_font_size"
+			:total-ticket-show="display?.total_ticket_row_show"
+			:show-slideshow="display?.show_slideshow"
+		/>
+		</div>
+		<div class="queue-col-scroll">
+		<ComQueueNumberList
+			:data="queueData.slice(5)"
+			:font-size="display?.ticket_font_size"
+			:header-font-size="display?.custom_header_font_size"
+			:time-font-size="display?.time_font_size"
+			:total-ticket-show="display?.total_ticket_row_show"
+			:show-slideshow="display?.show_slideshow"
+		/>
+		</div>
+	</template>
+	</main>
 
     <div class="sliding-text-container">
       <div class="sliding-text" v-html="setting?.scrolling_text"></div>
@@ -117,7 +117,8 @@ const router = useRouter();
 const beepSound =new Audio(queueSound)
 const socket = inject("$socket");
 const displayName = ref("")
-const setting =ref( app.setting?.queue_setting);
+// const setting =ref( app.setting?.queue_setting);
+const setting = computed(() => app.setting?.queue_setting);
 const queueData = ref([])
 const display_name = localStorage.getItem('display_name');
 const display = ref(null);
@@ -131,18 +132,18 @@ function paySound(){
 }
 
 socket.on("receive_data", async (arg) => {
- 
+
     if(arg.action == "refresh_queue_data"){
       await getQueueData()
     }
-    
+
     if(arg.play_sound==true){
       console.log("paly sond")
-     
+
           paySound();
     }
 });
- 
+
 let queueInterval
 
 async function getQueueData(){
@@ -150,12 +151,12 @@ async function getQueueData(){
     fields:["name","call_counter","status","creation","served_start_date"],
     filters:[["Queue Type Display Screen","display_screen","=",displayName.value],
     ["status","in",["Call","Pending","Serving"]],
-    ["posting_date","=", dayjs().format("YYYY-MM-DD")] 
+    ["posting_date","=", dayjs().format("YYYY-MM-DD")]
   ]
 ,
     limit: 100,
     orderBy: {
-      field: '`tabQueue Number`.creation',  
+      field: '`tabQueue Number`.creation',
       order: 'asc',
     },
   })
@@ -186,7 +187,7 @@ onMounted(() => {
   displayName.value = localStorage.getItem("display_name");
   getQueueData()
   getChange(displayName.value);
-  
+
 })
 
 onUnmounted(() => {
@@ -202,7 +203,7 @@ html,body{
 }
 </style>
 <style scoped>
- 
+
 .queue-display-container {
   height: 100%;
   width: 100%;
@@ -210,7 +211,7 @@ html,body{
   flex-direction: column;
   overflow: hidden; /* hide internal scroll if any */
   margin-right: 50px;
-  
+
 }
 .header {
   height: 150px;
@@ -242,7 +243,7 @@ html,body{
   text-align: right;
   margin-right: 20px;
 }
- 
+
 .displayName {
   position: absolute;   /* make it respect top/right */
   top: 0;
@@ -253,25 +254,25 @@ html,body{
   font-weight: bold;
 }
  .main-content {
-  height: calc(100vh - 210px); 
+  height: calc(100vh - 210px);
   display: grid;
   grid-template-columns: 40% 60%;
   gap: 2rem;
   padding: 15px;
 }
- 
+
 .queue-section {
   border-radius: 0.75rem;
-  max-height: 100%; 
-  overflow-y: auto; 
-  background: #f9fafb; 
+  max-height: 100%;
+  overflow-y: auto;
+  background: #f9fafb;
   height: calc(100vh - 240px);
 }
 
 
 .queue-section::-webkit-scrollbar {
   width: 8px;
-  display: none; 
+  display: none;
 }
 .queue-section::-webkit-scrollbar-thumb {
   background-color: rgba(107,114,128,0.5);
@@ -318,24 +319,27 @@ html,body{
   margin-top: 0.5rem;
 }
  .queue-col-scroll {
-  height: calc(100vh - 210px); 
-    overflow-y: scroll;  
-  scrollbar-width: none;   
-  -ms-overflow-style: none;  
+  height: calc(100vh - 210px);
+    overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 .queue-col-scroll::-webkit-scrollbar {
-  display: none;        
+  display: none;
 }
 
 .sliding-text-container {
   margin:0px;
   padding:0px;
-  height: 60px;                 /* container height */
+  height: 60px;
   background-color: #3b82f6;
   overflow: hidden;
   position: absolute;
-  bottom: 0;     
+  bottom: 0;
   width: 100%;
+
+  display: flex;
+  align-items: center;
 }
 
 .sliding-text {
@@ -344,9 +348,9 @@ html,body{
   color: #fff;
   font-weight: 600;
   font-size: 20px;
-  top: 100%;
+  top: 50%;
   transform: translateY(-50%);
-  animation: slideText 30s linear infinite; /* slower: 30s instead of 15s */
+  animation: slideText 50s linear infinite;
   overflow: hidden;
 }
 

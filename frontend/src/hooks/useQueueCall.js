@@ -18,6 +18,17 @@ export function useQueueCall() {
         }
     }
 
+	function changeCounter(newCounter) {
+		counter.value = newCounter;
+		localStorage.setItem("counter", newCounter);
+
+		// Clear old queue data
+		currentServeQueue.value = undefined;
+		queueData.value = [];
+		recentCloseQueueNumbers.value = [];
+		queueDataSummary.value = {};
+	}
+
 
 
     async function saveCallQueueNumber(){
@@ -27,7 +38,7 @@ export function useQueueCall() {
         }
         return res
     }
-    
+
     async function saveReCallQueueNumber(){
         const res = await app.getApi("utils.save_queue_recall",{queue_name: currentServeQueue.value.name});
         if(res.data){
@@ -38,7 +49,7 @@ export function useQueueCall() {
         }
         return res
     }
-   
+
     async function saveServeQueueNumber(){
         const res = await app.getApi("utils.save_serve_queue",{queue_name: currentServeQueue.value.name});
          if(res.data){
@@ -46,7 +57,7 @@ export function useQueueCall() {
         }
         return res
     }
-   
+
     async function saveCloseQueueNumber(){
         const res = await app.getApi("utils.save_close_queue",{queue_name: currentServeQueue.value.name});
          if(res.data){
@@ -87,12 +98,12 @@ export function useQueueCall() {
                 filters:[
                 ["call_counter","=",counter.value],
                 ["status","=","Closed"],
-                ["posting_date","=", dayjs().format("YYYY-MM-DD")] 
+                ["posting_date","=", dayjs().format("YYYY-MM-DD")]
             ]
 ,
     limit: 20,
     orderBy: {
-      field: '`tabQueue Number`.modified',  
+      field: '`tabQueue Number`.modified',
       order: 'desc',
     },
   })
@@ -109,10 +120,12 @@ export function useQueueCall() {
     }
 }
 
- 
 
-  return { 
+
+  return {
+	counter,
     queueData,
+	changeCounter,
     currentServeQueue,
     queueTypes,
     recentCloseQueueNumbers,
@@ -127,6 +140,6 @@ export function useQueueCall() {
     getNextQueue,
     getBackQueue,
     getRecentCloseQueueList
-  
+
 };
 }

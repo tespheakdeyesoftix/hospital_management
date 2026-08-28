@@ -11,19 +11,18 @@ export function stripHtmlTags(text) {
 export async function getSystemSetting(){
 
   const res =await app.getApi("setting.get_settings")
-  
+
   if(res.data){
-    
+
     app.setting = res.data;
 
-    
     app.printService = new WebSocketPrinter({
       url: res.data.websocket_print_url,
       onConnect: () => {
-         
+
       },
        onPrinterList: function (printers) {
-        
+
       },
        onUpdate: (msg) => console.log("Message:", msg),
 
@@ -31,7 +30,7 @@ export async function getSystemSetting(){
 });
   }
 
-  
+
 }
 
 
@@ -39,17 +38,17 @@ export function onConfirm(options) {
     return new Promise((resolve) => {
         window.confirm.require({
             message: options.message || 'Are your sure you to process this transaction?',
-            header: options.header || 'Confirm',
+            header: options.header || 'បញ្ជាក់',
             icon: options.icon || 'pi pi-info-circle',
-            rejectLabel: options.rejectLabel || 'Cancel',
+            rejectLabel: options.rejectLabel || 'បោះបង់',
             rejectProps: options.rejectProps || {
                 label: 'Cancel',
-                severity: 'secondary',
+                severity: 'danger',
                 outlined: true
             },
             acceptProps: options.acceptProps || {
-                label: 'OK',
-                severity: 'danger'
+                label: 'យល់ព្រម',
+                severity: 'success'
             },
             accept: () => resolve(true),
             reject: () => resolve(false)
@@ -88,9 +87,9 @@ export function Confirm(options) {
         data:{...data},
         onClose: (closeOptions) => {
           if (closeOptions && closeOptions.data) {
-            resolve(closeOptions.data)  
+            resolve(closeOptions.data)
           } else {
-            resolve(false)             
+            resolve(false)
           }
         }
       })

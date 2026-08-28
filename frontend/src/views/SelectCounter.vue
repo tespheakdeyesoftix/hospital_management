@@ -1,5 +1,5 @@
-<template> 
-  <div class="fix-container">     
+<template>
+  <div class="fix-container">
     <!-- Heading -->
     <div class="mb-6">
       <h2 class="text-center m-0 text-4xl">
@@ -8,11 +8,11 @@
     </div>
 
     <!-- Listbox -->
-    <Listbox 
-      v-model="selectedItem" 
-      :options="data" 
-      option-label="counter_name" 
-      dataKey="id" 
+    <Listbox
+      v-model="selectedItem"
+      :options="data"
+      option-label="counter_name"
+      dataKey="id"
       class="w-full"
     >
       <template #item="slotProps">
@@ -21,14 +21,14 @@
     </Listbox>
 
     <!-- Save button -->
-    <button 
-      @click="saveSelection" 
-      :disabled="loading" 
+    <button
+      @click="saveSelection"
+      :disabled="loading"
       class="mt-4 w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 relative text-lg font-medium"
     >
       <!-- Loader absolute positioned on the left -->
-      <span 
-        v-if="loading" 
+      <span
+        v-if="loading"
         class="loader absolute left-4 top-1/2 -translate-y-1/2"
       ></span>
 
@@ -44,16 +44,21 @@
 import { ref, onMounted } from "vue";
 import Listbox from 'primevue/listbox';
 import { useRouter } from 'vue-router';
+import { useQueueCall } from "@/hooks/useQueueCall.js";
 
 const data = ref([]);
-const selectedItem = ref(null); 
+const selectedItem = ref(null);
 const loading = ref(false);
 const router = useRouter();
+
+const {
+    changeCounter
+} = useQueueCall();
 
 // Fetch data and assign unique id
 async function getData() {
   const res = await app.getDocList("Queue Counter", {
-    fields: ["counter_name"],  
+    fields: ["counter_name"],
     orderBy: { field: "modified", order: "asc" }
   });
 
@@ -74,7 +79,9 @@ async function saveSelection() {
 
   loading.value = true;
 
-  setTimeout(() => {
+   changeCounter(selectedItem.value.counter_name);
+
+  setTimeout(() =>  {
     localStorage.setItem("counter", selectedItem.value.counter_name); // save as 'counter'
     loading.value = false;
     router.push('/queue-call');
@@ -97,9 +104,9 @@ onMounted(() => {
 
 <style scoped>
 .fix-container {
-  max-width: 700px; 
-  width: 100%; 
-  margin: 30px auto 0 auto;	
+  max-width: 700px;
+  width: 100%;
+  margin: 30px auto 0 auto;
   background-color: white;
   padding: 20px;
   border-radius: 16px;

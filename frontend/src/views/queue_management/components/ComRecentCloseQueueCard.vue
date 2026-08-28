@@ -1,16 +1,16 @@
-<template> 
+<template>
     <Card class="mb-2 recent-close-queue">
         <template #content>
             <div class="text-5xl">{{ data.name.split("-")[data.name.split("-").length-1] }}</div>
             <div class="text-blue-700">{{ dayjs(data.served_start_date).format("HH:mm") }} ដល់ {{ dayjs(data.served_end_date).format("HH:mm") }}</div>
-        
+
             <div class="text-red-700">
-                Duration:
+                រយៈពេល:
                 <ComDuration :startTime="data.served_start_date" :endTime="data.served_end_date"/>
             </div>
             <ComRecentCloseQueueBtnList :data="data"/>
-        </template>            
-    </Card> 
+        </template>
+    </Card>
 </template>
 <script setup>
 import dayjs from 'dayjs';

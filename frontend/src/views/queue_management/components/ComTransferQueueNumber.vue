@@ -2,26 +2,26 @@
 
   <div class="grid">
     <div class="col-12">
-<Listbox 
-        v-model="selectCounter" 
-        :options="counters" 
-        optionLabel="name" 
-        checkmark 
-        :highlightOnSelect="false" 
-        class="w-full md:w-56" 
+<Listbox
+        v-model="selectCounter"
+        :options="counters"
+        optionLabel="name"
+        checkmark
+        :highlightOnSelect="false"
+        class="w-full md:w-56"
     />
   </div>
   <div class="col-12">
- <Button 
-        label="Transfer" 
-        severity="success" 
-        class="w-full md:w-56" 
+ <Button
+        label="ផ្ទេរ"
+        severity="success"
+        class="w-full md:w-56"
         @click="onTransfer"
     />
     </div>
     </div>
-   
- 
+
+
 </template>
 <script setup>
 import { inject, onMounted, ref } from 'vue';
@@ -39,7 +39,7 @@ async function onTransfer(){
     if(res.data){
 dialogRef.value.close(true);
     }
-    
+
 }
 onMounted(async ()=>{
     const res = await app.getDocList("Queue Counter",{

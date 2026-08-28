@@ -1,11 +1,11 @@
 import { handleErrorMessage } from '@/helpers/error-message';
 import { FrappeApp } from 'frappe-js-sdk';
  import submitSound from '@/assets/sound/submit.mp3';
- 
+
 const frappe = new FrappeApp();
 
 const beepSound =new Audio(submitSound)
- 
+
 
 export function logoutApi() {
     if (!frappe) {
@@ -39,13 +39,13 @@ export function getApi(api_url: string, param: any = null) {
         return { data: null, error: "Frappe is not defined" };
     }
     const call = frappe.call();
-    
+
     return call.get("estc_hospital_management.api." + api_url, param)
         .then((r: any) => {
             if (r.message) {
                 return { data: r.message, error: null }
             } else {
-               
+
                 return { data: r.message, error: null }
             }
         })
@@ -248,7 +248,7 @@ export async function uploadFile(
         .then(async (result: any) => {
 
             // Log to See Structure
-       
+
             return { data: result.data.message.file_url, error: null };
         })
         .catch(async (e) => {
@@ -288,7 +288,7 @@ export async function removeAttachment(docType: string, docname: string, file_ur
 
 
 export function getDoctypeCount(doctype:string, filters:any,orFilters:any) {
-        
+
 if (!frappe) {
         return { data: null, error: "Frappe is not defined" };
     }

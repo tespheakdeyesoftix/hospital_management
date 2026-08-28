@@ -11,14 +11,16 @@ import '/node_modules/primeflex/primeflex.css';
 import ToastService from 'primevue/toastservice';
 import ConfirmationService from 'primevue/confirmationservice';
 import DataTable from 'primevue/datatable';
+import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DialogService from 'primevue/dialogservice';
 window.t = i18n.global.t;
 
+import './assets/style.css'
 
 const app = createApp(App);
 
- 
+
 // Plugins
 app
 .use(router)
@@ -29,16 +31,17 @@ app
 });
 
 app.use(ToastService);
+app.component(Button, Button);
 app.use(ConfirmationService);
 app.use(DialogService);
 app.provide("$socket", socket);
 
 
 async function init() {
-  setup()
+  await setup()
   router.isReady();
   app.mount("#app");
-  
+
 }
 
 init();
